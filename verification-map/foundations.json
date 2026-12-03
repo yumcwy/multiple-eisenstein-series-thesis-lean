@@ -1,11 +1,12 @@
 {
   "bg:def:index": {
-    "status": "partial",
-    "scope": "Fix the largest variable, bound the remaining strict sum by a power of the harmonic sum, and apply the logarithmic bound. The star-value argument and divergence in the last-index-one case remain outstanding.",
+    "status": "proved",
+    "scope": "For both strict and weak MZVs, fix the largest variable and bound the inner sum by a power of the harmonic sum. If the last exponent is one, a positive fixed inner summand bounds the series below by a harmonic tail. The empty index has value one.",
     "declarations": [
       "Thesis.MultipleZeta.truncRev_le_harmonic",
-      "Thesis.MultipleZeta.summable_admissible",
-      "Thesis.MultipleZeta.tendsto_trunc_of_admissible"
+      "Thesis.MultipleZeta.star_le_harmonic",
+      "Thesis.MultipleZeta.empty_values",
+      "Thesis.MultipleZeta.summable_last_iff"
     ]
   },
   "bg:grading-implies-transcendence": {

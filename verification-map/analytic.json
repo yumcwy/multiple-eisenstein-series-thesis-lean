@@ -77,5 +77,20 @@
       "Thesis.Analytic.mellin_expFourier"
     ],
     "scope": "The termwise Gamma integral identifies the Mellin transform with the Fourier Dirichlet series on an initial half-plane; the inverse vertical integral remains open here."
+  },
+  "ana:lem:ac-cusp": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Analytic.Cusp.phi_positive_series",
+      "Thesis.Analytic.Cusp.theta_limit",
+      "Thesis.Analytic.Cusp.theta_bounded",
+      "Thesis.Analytic.Cusp.g_cusp_limit",
+      "Thesis.Analytic.Cusp.g_bound",
+      "Thesis.Analytic.Cusp.g_lower_weight",
+      "Thesis.Analytic.Cusp.leading_fourier_limit",
+      "Thesis.Analytic.Cusp.triangular_cusp_limit",
+      "Thesis.Analytic.Cusp.cusp_limit_linear"
+    ],
+    "scope": "For each index with entries at least two, dominated convergence gives the multiple zeta limit of its ordered Fourier series; the phase and the finite linearity step give the cusp calibration once the cited triangular expansion (1.33) is supplied for the lattice MES."
   }
 }

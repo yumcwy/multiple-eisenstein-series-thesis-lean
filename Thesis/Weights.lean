@@ -84,7 +84,7 @@ theorem transcendental_of_grading (hgrading : iSupIndep weightSpace) {k : ℕ} (
   · exact hcoeff _ (Finset.mem_range.mpr hn)
   · exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
 
-private theorem trunc_positive_at_length (w : List ℕ) :
+theorem trunc_positive_at_length (w : List ℕ) :
     0 < truncRev w.length w := by
   induction w with
   | nil => simp [truncRev]

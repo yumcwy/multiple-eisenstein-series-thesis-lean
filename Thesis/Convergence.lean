@@ -8,16 +8,16 @@ open Filter
 open scoped Topology
 namespace Thesis.MultipleZeta
 
-private theorem harmonic_real (N : ℕ) :
+theorem harmonic_real (N : ℕ) :
     (harmonic N : ℝ) = ∑ j ∈ Finset.range N, ((j : ℝ) + 1)⁻¹ := by
   simp [harmonic]
 
-private theorem harmonic_mono {m n : ℕ} (h : m ≤ n) :
+theorem harmonic_mono {m n : ℕ} (h : m ≤ n) :
     (harmonic m : ℝ) ≤ (harmonic n : ℝ) := by
   simp only [harmonic_real]
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono h) (by intros; positivity)
 
-private theorem harmonic_real_nonneg (N : ℕ) : (0 : ℝ) ≤ harmonic N := by
+theorem harmonic_real_nonneg (N : ℕ) : (0 : ℝ) ≤ harmonic N := by
   rw [harmonic_real]
   positivity
 
@@ -38,47 +38,55 @@ theorem truncRev_le_harmonic (w : List ℕ) (hw : ∀ k ∈ w, 1 ≤ k) (N : ℕ
     · simpa using pow_le_pow_of_le_one (by positivity : 0 ≤ ((j : ℝ) + 1)⁻¹)
         (inv_le_one_of_one_le₀ (by linarith [Nat.cast_nonneg (α := ℝ) j])) hk
 
-/-- All admissible multiple zeta values converge in the thesis convention.
-Here `k` is the last index and `u` is the preceding index in reverse order. -/
-theorem summable_admissible (k : ℕ) (u : List ℕ)
-    (hk : 2 ≤ k) (hu : ∀ a ∈ u, 1 ≤ a) :
-    Summable fun j : ℕ => truncRev j u * ((j : ℝ) + 1)⁻¹ ^ k := by
+/-- Common logarithmic comparison for the strict and the weak summation order. -/
+theorem summable_harmonic_bound (k d : ℕ) (inner : ℕ → ℝ) (hk : 2 ≤ k)
+    (hn : ∀ j, 0 ≤ inner j) (hb : ∀ j, inner j ≤ (harmonic (j+1) : ℝ)^d) :
+    Summable fun j : ℕ => inner j * ((j : ℝ) + 1)⁻¹ ^ k := by
   have shift : Tendsto (fun j : ℕ => (j : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
-  have logbound := ((isLittleO_log_rpow_rpow_atTop (u.length : ℝ)
+  have logbound := ((isLittleO_log_rpow_rpow_atTop (d : ℝ)
     (by norm_num : (0 : ℝ) < 1/2)).comp_tendsto shift).bound (by norm_num : (0 : ℝ) < 1)
   have logs := (Real.tendsto_log_atTop.comp shift).eventually_ge_atTop 1
   have major := (Real.summable_one_div_nat_add_rpow 1 (3/2)).2 (by norm_num)
-  apply Summable.of_norm_bounded_eventually_nat (major.mul_left ((2 : ℝ) ^ u.length))
+  apply Summable.of_norm_bounded_eventually_nat (major.mul_left ((2 : ℝ) ^ d))
   filter_upwards [logbound, logs] with j hj hlog
   let x : ℝ := (j : ℝ) + 1
   have hx : 0 < x := by dsimp [x]; positivity
   have hx1 : 1 ≤ x := by dsimp [x]; linarith [Nat.cast_nonneg (α := ℝ) j]
   change 1 ≤ Real.log x at hlog
-  change ‖Real.log x ^ (u.length : ℝ)‖ ≤ 1 * ‖x ^ (1/2 : ℝ)‖ at hj
+  change ‖Real.log x ^ (d : ℝ)‖ ≤ 1 * ‖x ^ (1/2 : ℝ)‖ at hj
   rw [Real.rpow_natCast, Real.norm_of_nonneg (pow_nonneg (by linarith) _),
     Real.norm_of_nonneg (Real.rpow_nonneg hx.le _), one_mul] at hj
-  have hH : (harmonic j : ℝ) ≤ 2 * Real.log x := by
+  have hH : (harmonic (j+1) : ℝ) ≤ 2 * Real.log x := by
     calc
-      _ ≤ (harmonic (j+1) : ℝ) := harmonic_mono (by omega)
       _ ≤ 1 + Real.log x := by simpa [x] using harmonic_le_one_add_log (j+1)
       _ ≤ _ := by linarith
-  have ht : truncRev j u ≤ 2 ^ u.length * x ^ (1/2 : ℝ) := by
+  have ht : inner j ≤ 2 ^ d * x ^ (1/2 : ℝ) := by
     calc
-      _ ≤ (harmonic j : ℝ) ^ u.length := truncRev_le_harmonic u hu j
-      _ ≤ (2 * Real.log x) ^ u.length := pow_le_pow_left₀ (harmonic_real_nonneg _) hH _
+      _ ≤ (harmonic (j+1) : ℝ) ^ d := hb j
+      _ ≤ (2 * Real.log x) ^ d := pow_le_pow_left₀ (harmonic_real_nonneg _) hH _
       _ ≤ _ := by rw [mul_pow]; gcongr
   have hp : x⁻¹ ^ k ≤ x⁻¹ ^ 2 :=
     pow_le_pow_of_le_one (inv_nonneg.mpr hx.le) (inv_le_one_of_one_le₀ hx1) hk
-  change ‖truncRev j u * x⁻¹ ^ k‖ ≤ 2 ^ u.length * (1 / |x| ^ (3/2 : ℝ))
-  rw [Real.norm_of_nonneg (mul_nonneg (truncRev_nonneg u j) (by positivity)), abs_of_pos hx]
+  change ‖inner j * x⁻¹ ^ k‖ ≤ 2 ^ d * (1 / |x| ^ (3/2 : ℝ))
+  rw [Real.norm_of_nonneg (mul_nonneg (hn j) (by positivity)), abs_of_pos hx]
   calc
-    _ ≤ (2 ^ u.length * x ^ (1/2 : ℝ)) * x⁻¹ ^ 2 :=
+    _ ≤ (2 ^ d * x ^ (1/2 : ℝ)) * x⁻¹ ^ 2 :=
       mul_le_mul ht hp (by positivity) (by positivity)
-    _ = 2 ^ u.length * x ^ (-(3/2 : ℝ)) := by
+    _ = 2 ^ d * x ^ (-(3/2 : ℝ)) := by
       rw [mul_assoc, inv_pow, ← Real.rpow_natCast x 2, ← Real.rpow_neg hx.le, ← Real.rpow_add hx]
       norm_num
     _ = _ := by rw [Real.rpow_neg hx.le, one_div (x ^ (3/2 : ℝ))]
+
+/-- All admissible multiple zeta values converge in the thesis convention.
+Here `k` is the last index and `u` is the preceding index in reverse order. -/
+theorem summable_admissible (k : ℕ) (u : List ℕ)
+    (hk : 2 ≤ k) (hu : ∀ a ∈ u, 1 ≤ a) :
+    Summable fun j : ℕ => truncRev j u * ((j : ℝ) + 1)⁻¹ ^ k := by
+  apply summable_harmonic_bound k u.length _ hk (truncRev_nonneg u)
+  intro j
+  exact (truncRev_le_harmonic u hu j).trans
+    (pow_le_pow_left₀ (harmonic_real_nonneg _) (harmonic_mono (Nat.le_succ j)) _)
 
 /-- The limit of the inclusive truncations at every nonempty admissible index. -/
 theorem tendsto_trunc (u : List ℕ) (k : ℕ) (hu : ∀ a ∈ u, 1 ≤ a) (hk : 2 ≤ k) :

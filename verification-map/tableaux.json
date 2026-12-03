@@ -114,5 +114,27 @@
       "Thesis.Tableaux.Intervals.quotient_consecutive_convolution"
     ],
     "scope": "Expanding each consecutive block into its single-site characters and reassociating the actual cut convolution proves the identity on every labelled skew diagram and on the quotient by the linearization kernel, including empty blocks."
+  },
+  "p1:prop:Ldrt": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Tableaux.Attachments.topRight",
+      "Thesis.Tableaux.Attachments.bottomLeft",
+      "Thesis.Tableaux.Attachments.attachmentCells",
+      "Thesis.Tableaux.Attachments.split_attachments",
+      "Thesis.Tableaux.Attachments.linearization_two_attachments"
+    ],
+    "scope": "For all nonempty labelled skew diagrams and any commutative associative bilinear letter product, the two actual horizontal and vertical attachments partition the product's packed fillings by the weak or strict inequality between the ranks of the touching cells."
+  },
+  "p1:eq:Ldrt": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Tableaux.Attachments.topRight",
+      "Thesis.Tableaux.Attachments.bottomLeft",
+      "Thesis.Tableaux.Attachments.attachmentCells",
+      "Thesis.Tableaux.Attachments.split_attachments",
+      "Thesis.Tableaux.Attachments.linearization_two_attachments"
+    ],
+    "scope": "For all nonempty labelled skew diagrams and any commutative associative bilinear letter product, the two actual horizontal and vertical attachments partition the product's packed fillings by the weak or strict inequality between the ranks of the touching cells."
   }
 }

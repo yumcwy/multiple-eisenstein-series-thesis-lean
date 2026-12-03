@@ -177,5 +177,19 @@
       "Thesis.Schur.FaaDiBruno.winding_antipode_inverse"
     ],
     "scope": "Assuming the cited Bernoulli winding identity from 3.16 and the two antipode identities from 3.17(i), the written proof gives the Fourier convolution and identifies the inverse winding with winding by the character composed with the antipode."
+  },
+  "prime-hy-lem:CRom": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Primes.Romanov.convergence",
+      "Thesis.Primes.Romanov.comparison",
+      "Thesis.Primes.Romanov.summable_factors",
+      "Thesis.Primes.Romanov.classicalTerm",
+      "Thesis.Primes.Romanov.alpha_divisor_sum",
+      "Thesis.Primes.Romanov.order_dvd",
+      "Thesis.Primes.Romanov.euler_product_nat",
+      "Thesis.Primes.Romanov.local_summable"
+    ],
+    "scope": "With the cited classical Romanov lemma as input, the divisor identity, the order comparison and the convergent Euler product for b(m)/m give summability of the stated series over all odd square-free integers."
   }
 }

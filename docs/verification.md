@@ -1,6 +1,6 @@
 # Verification of the manuscript proofs
 
-The 105 entries locate all 95 explicit proofs and 10 additional arguments in the text. 13 proved, 2 corrected, 27 partial, 63 pending.
+The 105 entries locate all 95 explicit proofs and 10 additional arguments in the text. 16 proved, 2 corrected, 27 partial, 60 pending.
 
 Each link opens the file named after the printed item. The line ranges identify the author's argument in the chapter files in the [edition index](statements.md). A proof deferred to another chapter retains the number of its original statement. An inline argument uses the number of the item to which it belongs.
 
@@ -10,7 +10,7 @@ Each link opens the file named after the printed item. The line ranges identify 
 
 | Item and verification file | Status | Manuscript proof | Checked scope |
 |---|---|---|---|
-| [Definition 1.1](../Verification/Chapter01/1.1.lean) | partial | `02_background.tex:24–24` | Fix the largest variable, bound the remaining strict sum by a power of the harmonic sum, and apply the logarithmic bound. The star-value argument and divergence in the last-index-one case remain outstanding. |
+| [Definition 1.1](../Verification/Chapter01/1.1.lean) | proved | `02_background.tex:24–24` | For both strict and weak MZVs, fix the largest variable and bound the inner sum by a power of the harmonic sum. If the last exponent is one, a positive fixed inner summand bounds the series below by a harmonic tail. The empty index has value one. |
 | [Proposition 1.2](../Verification/Chapter01/1.2.lean) | pending | `02_background.tex:48–52` | — |
 | [Proposition 1.5](../Verification/Chapter01/1.5.lean) | proved | `02_background.tex:80–82` | Assuming the independent weight grading, each nonzero element of a positive rational weight space is transcendental, including every positive-weight MZV. The grading is an explicit hypothesis. |
 | [Proposition 1.11](../Verification/Chapter01/1.11.lean) | partial | `02_background.tex:30–38`, `02_background.tex:159–159` | The harmonic product holds for every pair of convergent indices and at every finite truncation. The integral-shuffle character is outstanding. |
@@ -33,7 +33,7 @@ Each link opens the file named after the printed item. The line ranges identify 
 | [Theorem 2.7](../Verification/Chapter02/2.7.lean) | pending | `03_multiple_schur_series.tex:115–117` | — |
 | [Lemma 2.11](../Verification/Chapter02/2.11.lean) | corrected | `03_multiple_schur_series.tex:189–191` | The proof builds successive Ferrers ideals and recovers each entry from its first occupied strip, giving inverse constructions under the surjectivity hypothesis used in the manuscript. |
 | [Proposition 2.14](../Verification/Chapter02/2.14.lean) | partial | `03_multiple_schur_series.tex:223–235` | The surjectivity part follows the manuscript by lifting every basis word to its column, whose unique packed filling reads its letters in order. |
-| [Proposition 2.15](../Verification/Chapter02/2.15.lean) | pending | `03_multiple_schur_series.tex:250–252` | — |
+| [Proposition 2.15](../Verification/Chapter02/2.15.lean) | proved | `03_multiple_schur_series.tex:250–252` | For all nonempty labelled skew diagrams and any commutative associative bilinear letter product, the two actual horizontal and vertical attachments partition the product's packed fillings by the weak or strict inequality between the ranks of the touching cells. |
 | [Proposition 2.17](../Verification/Chapter02/2.17.lean) | partial | `03_multiple_schur_series.tex:273–282` | Cutting after a chosen block and concatenating two decompositions gives the manuscript's coefficient identity for commutative monoid letters. |
 | [Theorem 2.19](../Verification/Chapter02/2.19.lean) | partial | `03_multiple_schur_series.tex:303–309` | The first-isomorphism step identifies the quotient module by the actual kernel of the free-diagram linearization with the full word module. |
 | [Theorem 2.21](../Verification/Chapter02/2.21.lean) | pending | `03_multiple_schur_series.tex:343–349` | — |
@@ -110,7 +110,7 @@ Each link opens the file named after the printed item. The line ranges identify 
 | [Lemma 4.19](../Verification/Chapter04/4.19.lean) | pending | `05_l_functions.tex:555–565` | — |
 | [Proposition 4.22](../Verification/Chapter04/4.22.lean) | pending | `05_l_functions.tex:645–673` | — |
 | [Lemma 4.23](../Verification/Chapter04/4.23.lean) | partial | `05_l_functions.tex:692–707` | The termwise Gamma integral identifies the Mellin transform with the Fourier Dirichlet series on an initial half-plane; the inverse vertical integral remains open here. |
-| [Lemma 4.24](../Verification/Chapter04/4.24.lean) | pending | `05_l_functions.tex:712–718` | — |
+| [Lemma 4.24](../Verification/Chapter04/4.24.lean) | partial | `05_l_functions.tex:712–718` | For each index with entries at least two, dominated convergence gives the multiple zeta limit of its ordered Fourier series; the phase and the finite linearity step give the cusp calibration once the cited triangular expansion (1.33) is supplied for the lattice MES. |
 | [Theorem 4.26](../Verification/Chapter04/4.26.lean) | pending | `05_l_functions.tex:741–810` | — |
 | [Theorem 4.29](../Verification/Chapter04/4.29.lean) | partial | `05_l_functions.tex:1127–1197` | For the depth-two even-weight case, the written proof cancels the even diagonal and exhibits the same four odd-row witnesses in the remaining parity and order cases. |
 | [Theorem 4.31](../Verification/Chapter04/4.31.lean) | pending | `05_l_functions.tex:1035–1067` | — |
@@ -133,5 +133,5 @@ Each link opens the file named after the printed item. The line ranges identify 
 | [Lemma 5.8](../Verification/Chapter05/5.8.lean) | proved | `06_primes.tex:310–316` | Writing j = r + ts gives exactly gcd(n,t) lifts of each compatible residue in the interval of length nt, and the induction counts these lifts and divides by the number of joint periods to obtain the result for every signed interval and coefficient. |
 | [Lemma 5.10](../Verification/Chapter05/5.10.lean) | proved | `06_primes.tex:343–345` | For every cutoff and odd modulus the absolute error in the count of admissible prime-pair gaps is at most the cutoff times the joint period. |
 | [Lemma 5.11](../Verification/Chapter05/5.11.lean) | proved | `06_primes.tex:356–358` | The uniform congruence bound holds for all odd square-free moduli, including modulus one, with the original nonempty-set indicator and a stronger integer floor bound. |
-| [Lemma 5.13](../Verification/Chapter05/5.13.lean) | pending | `06_primes.tex:382–393` | — |
+| [Lemma 5.13](../Verification/Chapter05/5.13.lean) | proved | `06_primes.tex:382–393` | With the cited classical Romanov lemma as input, the divisor identity, the order comparison and the convergent Euler product for b(m)/m give summability of the stated series over all odd square-free integers. |
 | [Lemma 5.14](../Verification/Chapter05/5.14.lean) | pending | `06_primes.tex:405–425` | — |
