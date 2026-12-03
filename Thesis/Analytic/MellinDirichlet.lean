@@ -114,24 +114,23 @@ private theorem global_polynomial_bound {a : ℕ → ℂ} (hz : a 0 = 0) {c : �
     have h₂ : 1 ≤ (n:ℝ)^k := one_le_pow₀ hn'
     nlinarith [mul_nonneg (by linarith : 0 ≤ b+v) (sub_nonneg.mpr h₂)]
 
-/-- Corrected Mellin subtraction for q-series, with the original asymptotic growth
-assumption on the Fourier coefficients. The functions H and L agree with the
-subtracted completed series and its Gamma normalization on a right half-plane.
-The continuation L takes the prescribed values at all 0,−1,…,−(N−1). -/
-theorem fourier_mellin_subtraction {a : ℕ → ℂ} (hz : a 0 = 0) {c : ℝ}
-    (hg : a =O[atTop] fun n : ℕ => (n:ℝ)^c) (K N : ℕ) (A : ℤ → ℂ)
+/-- Mellin subtraction for an expansion starting at any integer exponent.
+At a nonpositive integer, the value uses the coefficient of the displayed
+Laurent polynomial, including zero for a missing power. -/
+theorem fourier_mellin_subtraction_int {a : ℕ → ℂ} (hz : a 0 = 0) {c : ℝ}
+    (hg : a =O[atTop] fun n : ℕ => (n:ℝ)^c) (K : ℤ) (N : ℕ) (A : ℤ → ℂ)
     (h₀ : (fun t : ℝ => expFourier a t -
-      ∑ j ∈ Finset.Icc (-(K:ℤ)) ((N:ℤ)-1), A j * (t:ℂ)^j) =O[𝓝[>] 0] fun t => t^N) :
+      ∑ j ∈ Finset.Icc (-K) ((N:ℤ)-1), A j * (t:ℂ)^j) =O[𝓝[>] 0] fun t => t^N) :
     ∃ (H L : ℂ → ℂ) (B : ℝ),
       (∀ s : ℂ, -(N:ℝ) < s.re → DifferentiableAt ℂ H s) ∧
       (∀ s : ℂ, B < s.re → H s = Gamma s * fourierDirichlet a s -
-        ∑ j ∈ Finset.Icc (-(K:ℤ)) ((N:ℤ)-1), A j/(s+j)) ∧
+        ∑ j ∈ Finset.Icc (-K) ((N:ℤ)-1), A j/(s+j)) ∧
       (∀ s : ℂ, B < s.re → L s = fourierDirichlet a s) ∧
-      (∀ s : ℂ, -(N:ℝ) < s.re → (∀ j ∈ Finset.Icc (-(K:ℤ)) (-1), s+(j:ℂ) ≠ 0) →
+      (∀ s : ℂ, -(N:ℝ) < s.re → (∀ j ∈ Finset.Icc (-K) (-1), s+(j:ℂ) ≠ 0) →
         DifferentiableAt ℂ L s) ∧
-      (∀ n : ℕ, n < N → L (-n) = (-1:ℂ)^n * n.factorial * A n) := by
+      (∀ n : ℕ, n < N → L (-n) = (-1:ℂ)^n * n.factorial * (if -K ≤ (n : ℤ) then A n else 0)) := by
   obtain ⟨k,C,ha⟩ := global_polynomial_bound hz hg
-  let J := Finset.Icc (-(K:ℤ)) ((N:ℤ)-1)
+  let J := Finset.Icc (-K) ((N:ℤ)-1)
   let H := subtractedMellin (expFourier a) J A
   let L := normalizedMellin H J A
   let B : ℝ := max ((k:ℝ)+1) K
@@ -141,7 +140,7 @@ theorem fourier_mellin_subtraction {a : ℕ → ℂ} (hz : a 0 = 0) {c : ℝ}
   have h₂ {s : ℂ} (hs : B < s.re) : 0 < s.re := lt_trans (by positivity) (h₁ hs)
   have h₃ {s : ℂ} (hs : B < s.re) (j : ℤ) (hj : j ∈ J) : 0 < s.re + (j:ℝ) := by
     have hp : (K:ℝ) < s.re := lt_of_le_of_lt (le_max_right _ _) hs
-    have hj' : -(K:ℤ) ≤ j := (Finset.mem_Icc.mp hj).1
+    have hj' : -K ≤ j := (Finset.mem_Icc.mp hj).1
     have hj'' : -(K:ℝ) ≤ (j:ℝ) := by exact_mod_cast hj'
     linarith
   have hM' {s : ℂ} (hs : B < s.re) :
@@ -161,8 +160,26 @@ theorem fourier_mellin_subtraction {a : ℕ → ℂ} (hz : a 0 = 0) {c : ℝ}
     intro j hj hj'
     exact hp j (Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hj).1, by omega⟩)
   · intro n hn
-    have hmem : (n:ℤ) ∈ J := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
-    simpa [L, hmem] using normalizedMellin_neg_nat J H A n
+    have hn' : (n : ℤ) ≤ (N : ℤ) - 1 := by omega
+    simpa [L, J, Finset.mem_Icc, hn'] using normalizedMellin_neg_nat J H A n
+
+/-- When the expansion starts at a nonpositive exponent, every requested index occurs. -/
+theorem fourier_mellin_subtraction {a : ℕ → ℂ} (hz : a 0 = 0) {c : ℝ}
+    (hg : a =O[atTop] fun n : ℕ => (n:ℝ)^c) (K N : ℕ) (A : ℤ → ℂ)
+    (h₀ : (fun t : ℝ => expFourier a t -
+      ∑ j ∈ Finset.Icc (-(K:ℤ)) ((N:ℤ)-1), A j * (t:ℂ)^j) =O[𝓝[>] 0] fun t => t^N) :
+    ∃ (H L : ℂ → ℂ) (B : ℝ),
+      (∀ s : ℂ, -(N:ℝ) < s.re → DifferentiableAt ℂ H s) ∧
+      (∀ s : ℂ, B < s.re → H s = Gamma s * fourierDirichlet a s -
+        ∑ j ∈ Finset.Icc (-(K:ℤ)) ((N:ℤ)-1), A j/(s+j)) ∧
+      (∀ s : ℂ, B < s.re → L s = fourierDirichlet a s) ∧
+      (∀ s : ℂ, -(N:ℝ) < s.re → (∀ j ∈ Finset.Icc (-(K:ℤ)) (-1), s+(j:ℂ) ≠ 0) →
+        DifferentiableAt ℂ L s) ∧
+      (∀ n : ℕ, n < N → L (-n) = (-1:ℂ)^n * n.factorial * A n) := by
+  obtain ⟨H, L, B, hH, hM, hL, hD, hV⟩ :=
+    fourier_mellin_subtraction_int hz hg (K : ℤ) N A h₀
+  refine ⟨H, L, B, hH, hM, hL, hD, fun n hn => ?_⟩
+  simpa [show -(K : ℤ) ≤ (n : ℤ) by omega] using hV n hn
 
 end
 end Thesis.Analytic

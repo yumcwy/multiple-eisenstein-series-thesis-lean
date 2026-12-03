@@ -23,7 +23,7 @@ lake env lean Verification/Chapter04/4.34.lean
 lake env lean Verification/Chapter05/5.10.lean
 ```
 
-Proposition 1.5 prints the transcendence theorem with its weight-grading hypothesis. Lemma 2.11 verifies how the ordered blocks of equal entries determine the rank filling and how the original entries recover the tableau. Lemma 4.34 checks the corrected Mellin-subtraction statement. Lemma 5.10 checks the uniform error bound for every cutoff and odd modulus. Lean displays the types, including their hypotheses, and the axioms used. In VS Code, open the folder with the Lean extension and use **Go to Definition** on a declaration in the numbered file to read its proof.
+Proposition 1.5 prints the transcendence theorem with its weight-grading hypothesis. Lemma 2.11 verifies how the ordered blocks of equal entries determine the rank filling and how the original entries recover the tableau. Lemma 4.34 verifies Mellin subtraction for every integer K, using zero for a power absent from the Laurent expansion. Lemma 5.10 checks the uniform error bound for every cutoff and odd modulus. Lean displays the types, including their hypotheses, and the axioms used. In VS Code, open the folder with the Lean extension and use **Go to Definition** on a declaration in the numbered file to read its proof.
 
 A proof written in a later chapter uses the number of its original statement. For example, the argument for Theorem 2.78 appears in Chapter 4, and its entry is [2.78.lean](Verification/Chapter02/2.78.lean). The catalogue follows the argument written in the thesis. Standard library lemmas and cited results can supply its inputs.
 
@@ -52,4 +52,4 @@ lake env lean Check.lean
 
 The first command checks every numbered file against the catalogue. The second runs Lean on every available declaration in those files. The last checks the kernel axiom dependencies of all project theorems brought in by [the library](Thesis.lean). It permits `propext`, `Classical.choice` and `Quot.sound`. The project-declaration count includes auxiliary lemmas. The catalogue separately counts the manuscript proofs.
 
-To require a proof of **every indexed manuscript proof**, run `python3 scripts/verification.py --complete`. This currently exits with a nonzero status because the catalogue contains corrected and outstanding items. The [coverage notes](docs/coverage.md) summarize the main mathematical results and open obligations.
+To require a proof of **every indexed manuscript proof**, run `python3 scripts/verification.py --complete`. This currently exits with a nonzero status because some indexed proofs are partial or pending. The [coverage notes](docs/coverage.md) summarize the main mathematical results and open obligations.

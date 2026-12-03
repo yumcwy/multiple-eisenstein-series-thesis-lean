@@ -1,6 +1,6 @@
 # Verification of the manuscript proofs
 
-The 105 entries locate all 95 explicit proofs and 10 additional arguments in the text. 17 proved, 1 corrected, 27 partial, 60 pending.
+The 105 entries locate all 95 explicit proofs and 10 additional arguments in the text. 18 proved, 0 corrected, 27 partial, 60 pending.
 
 Each link opens the file named after the printed item. The line ranges identify the author's argument in the chapter files in the [edition index](statements.md). A proof deferred to another chapter retains the number of its original statement. An inline argument uses the number of the item to which it belongs.
 
@@ -115,7 +115,7 @@ Each link opens the file named after the printed item. The line ranges identify 
 | [Theorem 4.29](../Verification/Chapter04/4.29.lean) | partial | `05_l_functions.tex:1127–1197` | For the depth-two even-weight case, the written proof cancels the even diagonal and exhibits the same four odd-row witnesses in the remaining parity and order cases. |
 | [Theorem 4.31](../Verification/Chapter04/4.31.lean) | pending | `05_l_functions.tex:1035–1067` | — |
 | [Lemma 4.33](../Verification/Chapter04/4.33.lean) | pending | `05_l_functions.tex:924–946` | — |
-| [Lemma 4.34](../Verification/Chapter04/4.34.lean) | corrected | `05_l_functions.tex:963–969` | For coefficients of polynomial growth and a Laurent expansion from −K through N−1 with K ≥ 0, the subtracted completed Dirichlet series extends holomorphically to Re(s)>−N and L(−n)=(−1)ⁿn!αₙ for every n<N. |
+| [Lemma 4.34](../Verification/Chapter04/4.34.lean) | proved | `05_l_functions.tex:963–969` | For any integer K and Fourier coefficients of polynomial growth, subtracting the finite Laurent part gives a holomorphic continuation to Re(s)>−N. For 0≤n<N, L(−n) equals (−1)ⁿn! times the coefficient of tⁿ in that Laurent part, including zero for an absent power. |
 | [Lemma 4.36](../Verification/Chapter04/4.36.lean) | pending | `05_l_functions.tex:999–1025` | — |
 | [Lemma 4.38](../Verification/Chapter04/4.38.lean) | pending | `05_l_functions.tex:1099–1109` | — |
 | [Theorem 4.40](../Verification/Chapter04/4.40.lean) | pending | `05_l_functions.tex:1205–1207`, `05_l_functions.tex:1222–1226` | — |
