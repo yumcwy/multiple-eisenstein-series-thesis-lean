@@ -1,14 +1,12 @@
 import Thesis
 
-/-! Lemma 2.11 · corrected
+/-! Lemma 2.11 · proved
 
 Manuscript proof: 03_multiple_schur_series.tex, lines 189–191
 
-The proof builds successive Ferrers ideals and recovers each entry from its first occupied strip, giving inverse constructions under the surjectivity hypothesis used in the manuscript.
+A filling determines its ordered blocks of equal entries. Numbering the blocks gives the rank filling. Assigning the distinct entries in increasing order recovers the original filling. The correspondence holds over any linearly ordered alphabet.
 -/
 
-#check Thesis.Tableaux.oneBox_entry_two
-#print axioms Thesis.Tableaux.oneBox_entry_two
 #check Thesis.Tableaux.toChain
 #print axioms Thesis.Tableaux.toChain
 #check Thesis.Tableaux.intermediate
@@ -19,5 +17,7 @@ The proof builds successive Ferrers ideals and recovers each entry from its firs
 #print axioms Thesis.Tableaux.toChain_toPacked
 #check Thesis.Tableaux.toPacked_toChain
 #print axioms Thesis.Tableaux.toPacked_toChain
-
-run_cmd Lean.logInfo "Lemma 2.11: the corrected formulation is verified."
+#check Thesis.Tableaux.fillingEquivDecomposition
+#print axioms Thesis.Tableaux.fillingEquivDecomposition
+#check Thesis.Tableaux.fillingEquivDecomposition_entry
+#print axioms Thesis.Tableaux.fillingEquivDecomposition_entry

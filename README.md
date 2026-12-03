@@ -23,7 +23,7 @@ lake env lean Verification/Chapter04/4.34.lean
 lake env lean Verification/Chapter05/5.10.lean
 ```
 
-Proposition 1.5 prints the transcendence theorem with its weight-grading hypothesis. Lemma 2.11 checks the one-cell counterexample and the corrected bijection for packed tableaux. Lemma 4.34 checks the corrected Mellin-subtraction statement. Lemma 5.10 checks the uniform error bound for every cutoff and odd modulus. Lean displays the types, including their hypotheses, and the axioms used. In VS Code, open the folder with the Lean extension and use **Go to Definition** on a declaration in the numbered file to read its proof.
+Proposition 1.5 prints the transcendence theorem with its weight-grading hypothesis. Lemma 2.11 verifies how the ordered blocks of equal entries determine the rank filling and how the original entries recover the tableau. Lemma 4.34 checks the corrected Mellin-subtraction statement. Lemma 5.10 checks the uniform error bound for every cutoff and odd modulus. Lean displays the types, including their hypotheses, and the axioms used. In VS Code, open the folder with the Lean extension and use **Go to Definition** on a declaration in the numbered file to read its proof.
 
 A proof written in a later chapter uses the number of its original statement. For example, the argument for Theorem 2.78 appears in Chapter 4, and its entry is [2.78.lean](Verification/Chapter02/2.78.lean). The catalogue follows the argument written in the thesis. Standard library lemmas and cited results can supply its inputs.
 

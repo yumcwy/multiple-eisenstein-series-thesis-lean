@@ -3,10 +3,10 @@ import Std
 /-! # Semi-standard decompositions
 
 Chapter 2, Lemma `p1:lem:SSD`. Number rows, columns and entries starting at
-zero. The converse in the proof requires every entry in the prescribed
-alphabet to occur. The constructions below give mutually inverse maps between
-these packed fillings and strict chains whose successive differences are
-horizontal strips. We also construct the intermediate Ferrers diagrams.
+zero. The strips record the ranks of the entries in increasing order. Filling
+each strip with its rank gives the inverse to taking the successive level sets
+of a rank filling. The intermediate Ferrers diagrams recover the partitions
+in the chain.
 -/
 
 namespace Thesis.Tableaux
@@ -421,42 +421,5 @@ theorem split_glue (c : CutFilling s p q) : split (glue c) = c := by
     change (glueEntry c x).val-p = _
     rw [glue_upper _ _ hx]
     omega
-
-/-- The shape (1), used to test the range hypothesis in Lemma 2.11. -/
-def oneBox : SkewShape where
-  outer := {
-    contains := fun x => x.1 = 0 ∧ x.2 = 0
-    down := by
-      intro x y h hy
-      obtain ⟨hr,hc⟩ := h
-      obtain ⟨hyr,hyc⟩ := hy
-      exact ⟨by omega, by omega⟩
-    bounded := ⟨1, fun _ h => ⟨by omega, by omega⟩⟩ }
-  inner := {
-    contains := fun _ => False
-    down := fun _ h => h
-    bounded := ⟨0, fun _ h => h.elim⟩ }
-  included := fun h => h.elim
-
-/-- In one-based notation the single box contains 2. It is semistandard,
-but does not arise by numbering all strips consecutively from 1. -/
-theorem oneBox_entry_two :
-    ∃ f : Filling oneBox 2, (∀ x, (f.val x).val = 1) ∧
-      ¬ ∃ c : StripChain oneBox 2, (toPacked c).val = f.val := by
-  let f : Cell oneBox → Fin 2 := fun _ => ⟨1, by decide⟩
-  have hs : Semistandard f := by
-    constructor
-    · intro _ _ _ _
-      exact Nat.le_refl _
-    · intro x y _ hxy
-      have hx : x.val.1 = 0 := x.property.1.1
-      have hy : y.val.1 = 0 := y.property.1.1
-      omega
-  refine ⟨⟨f, hs⟩, fun _ => rfl, ?_⟩
-  rintro ⟨c, he⟩
-  obtain ⟨x, hx⟩ := (toPacked c).property.2 (0 : Fin 2)
-  rw [he] at hx
-  have bad : 1 = 0 := congrArg Fin.val hx
-  omega
 
 end Thesis.Tableaux

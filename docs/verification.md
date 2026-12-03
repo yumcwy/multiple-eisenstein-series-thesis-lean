@@ -1,6 +1,6 @@
 # Verification of the manuscript proofs
 
-The 105 entries locate all 95 explicit proofs and 10 additional arguments in the text. 16 proved, 2 corrected, 27 partial, 60 pending.
+The 105 entries locate all 95 explicit proofs and 10 additional arguments in the text. 17 proved, 1 corrected, 27 partial, 60 pending.
 
 Each link opens the file named after the printed item. The line ranges identify the author's argument in the chapter files in the [edition index](statements.md). A proof deferred to another chapter retains the number of its original statement. An inline argument uses the number of the item to which it belongs.
 
@@ -31,7 +31,7 @@ Each link opens the file named after the printed item. The line ranges identify 
 |---|---|---|---|
 | [Theorem 2.6](../Verification/Chapter02/2.6.lean) | pending | `03_multiple_schur_series.tex:96–108` | — |
 | [Theorem 2.7](../Verification/Chapter02/2.7.lean) | pending | `03_multiple_schur_series.tex:115–117` | — |
-| [Lemma 2.11](../Verification/Chapter02/2.11.lean) | corrected | `03_multiple_schur_series.tex:189–191` | The proof builds successive Ferrers ideals and recovers each entry from its first occupied strip, giving inverse constructions under the surjectivity hypothesis used in the manuscript. |
+| [Lemma 2.11](../Verification/Chapter02/2.11.lean) | proved | `03_multiple_schur_series.tex:189–191` | A filling determines its ordered blocks of equal entries. Numbering the blocks gives the rank filling. Assigning the distinct entries in increasing order recovers the original filling. The correspondence holds over any linearly ordered alphabet. |
 | [Proposition 2.14](../Verification/Chapter02/2.14.lean) | partial | `03_multiple_schur_series.tex:223–235` | The surjectivity part follows the manuscript by lifting every basis word to its column, whose unique packed filling reads its letters in order. |
 | [Proposition 2.15](../Verification/Chapter02/2.15.lean) | proved | `03_multiple_schur_series.tex:250–252` | For all nonempty labelled skew diagrams and any commutative associative bilinear letter product, the two actual horizontal and vertical attachments partition the product's packed fillings by the weak or strict inequality between the ranks of the touching cells. |
 | [Proposition 2.17](../Verification/Chapter02/2.17.lean) | partial | `03_multiple_schur_series.tex:273–282` | Cutting after a chosen block and concatenating two decompositions gives the manuscript's coefficient identity for commutative monoid letters. |

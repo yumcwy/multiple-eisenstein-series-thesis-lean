@@ -1,15 +1,16 @@
 {
   "p1:lem:SSD": {
-    "status": "corrected",
+    "status": "proved",
     "declarations": [
-      "Thesis.Tableaux.oneBox_entry_two",
       "Thesis.Tableaux.toChain",
       "Thesis.Tableaux.intermediate",
       "Thesis.Tableaux.toPacked",
       "Thesis.Tableaux.toChain_toPacked",
-      "Thesis.Tableaux.toPacked_toChain"
+      "Thesis.Tableaux.toPacked_toChain",
+      "Thesis.Tableaux.fillingEquivDecomposition",
+      "Thesis.Tableaux.fillingEquivDecomposition_entry"
     ],
-    "scope": "The proof builds successive Ferrers ideals and recovers each entry from its first occupied strip, giving inverse constructions under the surjectivity hypothesis used in the manuscript."
+    "scope": "A filling determines its ordered blocks of equal entries. Numbering the blocks gives the rank filling. Assigning the distinct entries in increasing order recovers the original filling. The correspondence holds over any linearly ordered alphabet."
   },
   "p1:prop:L-alghom": {
     "status": "partial",
