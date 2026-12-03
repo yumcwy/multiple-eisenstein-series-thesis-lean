@@ -42,12 +42,6 @@ THESIS_VERIFY_PARTS=1 lake env lean Verification/Chapter02/2.78.lean
 
 This entry checks the three word-layer terms in the exceptional row with labels (3,4,5). The printed uniform sign does not hold for these labels. The theorem's complete classification still has outstanding steps.
 
-## 如何按论文编号验证
-
-先运行上面的安装与构建命令，再在[逐项验证表](docs/verification.md)中找到论文编号。比如命题 1.5 的文件名就是 `1.5.lean`，执行 `lake env lean Verification/Chapter01/1.5.lean` 即可看到 Lean 验证的命题、假设和公理。点击表中的文件，再在 Lean 编辑器里跳转到声明定义，即可逐行阅读证明。
-
-遇到 `corrected`，请先读该行给出的修正条件。例如引理 2.11 要求恰好取遍所有标签。`partial` 表示只覆盖该行列出的子命题，直接验证整条会返回错误。设置 `THESIS_VERIFY_PARTS=1` 可以单独验证已完成部分。`pending` 表示该编号尚无 Lean 证明。证明延后到别章时，文件名沿用定理原来的编号。例如定理 2.78 的证明写在第四章，验证文件仍叫 `2.78.lean`。
-
 ## Verify the whole library
 
 ```sh
