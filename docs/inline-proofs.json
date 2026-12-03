@@ -1,0 +1,12 @@
+{
+  "bg:def:index": [["02_background.tex", 24, 24]],
+  "bg:integral-representation": [["02_background.tex", 48, 52]],
+  "bg:integral-shuffle": [["02_background.tex", 30, 38], ["02_background.tex", 159, 159]],
+  "bg:EDS-theorem": [["02_background.tex", 268, 272]],
+  "bg:Lipschitz": [["02_background.tex", 618, 618]],
+  "bg:Delta": [["02_background.tex", 709, 709]],
+  "p2:prop:alderiv": [["02_background.tex", 810, 810]],
+  "p1:lem:lipschitz-direct": [["02_background.tex", 1039, 1039]],
+  "p1:rem:ftilde-explicit": [["03_multiple_schur_series.tex", 637, 643]],
+  "ana:thm:derivation-limits": [["05_l_functions.tex", 1205, 1207], ["05_l_functions.tex", 1222, 1226]]
+}

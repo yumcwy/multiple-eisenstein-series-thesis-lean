@@ -1,0 +1,81 @@
+{
+  "bg:Lipschitz": {
+    "status": "proved",
+    "declarations": [
+      "iteratedDerivWithin_cot_pi_mul_eq_mul_tsum_div_pow",
+      "pi_mul_cot_pi_q_exp",
+      "EisensteinSeries.qExpansion_identity_pnat"
+    ],
+    "scope": "The cited proof differentiates both the cotangent partial-fraction expansion and its Fourier expansion k−1 times, yielding the stated positive-index normalization."
+  },
+  "ana:cor:ac-special": {
+    "status": "proved",
+    "scope": "The proof first writes the modular form as a polynomial in E₄ and E₆ and bounds the Cauchy-product coefficients, then uses the completed function and reciprocal Gamma to recover the meromorphic ordinary L-function and all its stated values.",
+    "declarations": [
+      "Thesis.Analytic.coefficientGrowth_of_levelOne_ring",
+      "Thesis.Analytic.levelOne_L_eq_tsum",
+      "Thesis.Analytic.levelOne_L_special_with_growth"
+    ]
+  },
+  "p1:thm:smes-three-cells": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Analytic.exceptionalRowCoefficients"
+    ],
+    "scope": "The word-layer computation for the exceptional row with labels (3,4,5) is reproduced through its three terms. The printed sign argument does not establish the required sign for this row."
+  },
+  "mod:lem:step": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Analytic.jumpTail_hasJumps",
+      "Thesis.Analytic.HasJumps.norm_eq",
+      "Thesis.Analytic.jumpFunctions_add",
+      "Thesis.Analytic.jumpFunctions_mul",
+      "Thesis.Analytic.jumpFunctions_tsum"
+    ],
+    "scope": "Dominated convergence gives the prescribed jumps, the minimum of each pair of cuts gives the product and norm bound, and absolute rearrangement gives uniform closure and commutation with both actual limits."
+  },
+  "mod:lem:indicator": {
+    "status": "proved",
+    "scope": "Splitting the height into its three signs gives the boundary indicator, its unique jump, the norm bound two, and both actual one-sided limits.",
+    "declarations": [
+      "Thesis.Analytic.movingCone_formula",
+      "Thesis.Analytic.coneIndicator_tail",
+      "Thesis.Analytic.movingCone_indicators"
+    ]
+  },
+  "ana:thm:ac-depth-two": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Analytic.doubleCoefficient_diagonal",
+      "Thesis.Analytic.singleIndexOddRows"
+    ],
+    "scope": "For the depth-two even-weight case, the written proof cancels the even diagonal and exhibits the same four odd-row witnesses in the remaining parity and order cases."
+  },
+  "ana:lem:mellin-subtraction": {
+    "status": "corrected",
+    "declarations": [
+      "Thesis.Analytic.fourier_mellin_subtraction",
+      "Thesis.Analytic.mellin_subtraction",
+      "Thesis.Analytic.normalizedMellin_eq",
+      "Thesis.Analytic.normalizedMellin_differentiableAt",
+      "Thesis.Analytic.normalizedMellin_neg_nat"
+    ],
+    "scope": "For coefficients of polynomial growth and a Laurent expansion from −K through N−1 with K ≥ 0, the subtracted completed Dirichlet series extends holomorphically to Re(s)>−N and L(−n)=(−1)ⁿn!αₙ for every n<N."
+  },
+  "ana:lem:smes-layers": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Analytic.odd_min_layer"
+    ],
+    "scope": "The telescoping last-letter identity for the words in the tableau decomposition is proved at arbitrary depth."
+  },
+  "ana:elementary-Mellin": {
+    "status": "partial",
+    "declarations": [
+      "hasSum_mellin",
+      "Thesis.Analytic.mellin_expFourier"
+    ],
+    "scope": "The termwise Gamma integral identifies the Mellin transform with the Fourier Dirichlet series on an initial half-plane; the inverse vertical integral remains open here."
+  }
+}

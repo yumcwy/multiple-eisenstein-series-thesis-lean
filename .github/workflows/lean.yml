@@ -13,3 +13,5 @@ jobs:
           build: true
       - name: Check theorem axioms
         run: lake env lean Check.lean
+      - name: Verify numbered entries and their declarations
+        run: python3 scripts/verification.py --available

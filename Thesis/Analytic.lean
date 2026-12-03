@@ -221,4 +221,17 @@ theorem skewShapeSignBounds :
     (3 : Rat) / 256 - (51 / 50) * (5 * (12021 / 10000) - 6) > 1 / 1000 := by
   decide +kernel
 
+/-- All three coefficients in the introductory (3,3) example. -/
+theorem coefficients_three_three :
+    [2,3,4].map (fun p => doubleCoefficient p 3 3) = [0,1,-6] := by decide
+
+/-- The odd row in weight six. -/
+theorem weightSixOddRow :
+    [2,3,4].map (fun a => doubleCoefficient 3 a (6-a)) = [2,1,-2] := by decide
+
+/-- The displayed weight-twelve combination vanishes on every required odd row. -/
+theorem weightTwelveOddRows :
+    [3,5,7,9].map (fun p => 28*doubleCoefficient p 3 9 + 150*doubleCoefficient p 5 7 +
+      168*doubleCoefficient p 7 5) = [0,0,0,0] := by decide
+
 end Thesis.Analytic

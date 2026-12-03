@@ -1,0 +1,916 @@
+{
+  "aliases": {
+    "ana:eq:ac-L": "ana:def:fourier-L",
+    "ana:eq:ac-calibration": "ana:lem:ac-cusp",
+    "ana:ex:weight-twelve": "intro:ex:weight-eight",
+    "ana:lem:ac-double-negative": "ana:thm:ac-no-log",
+    "ana:lem:ac-inversion": "ana:elementary-Mellin",
+    "ana:thm:ac-depth-four-even": "ana:thm:ac-depth-two",
+    "ana:thm:ac-depth-three": "ana:thm:ac-depth-two",
+    "bg:GKZ-modular-realization": "bg:GKZ-period-map",
+    "bg:GKZ-period-spaces": "bg:def:period-polynomial",
+    "bg:Hoffman-exp": "bg:HI-exp",
+    "bg:NPY-JT": "p1:cor:NPY-JT",
+    "bg:Schur-Z-basis": "bg:def:Kostka",
+    "bg:all-two": "bg:small-Schur",
+    "bg:def:EDS-relations": "bg:EDS-theorem",
+    "bg:def:Hoffman-family": "bg:conj:Hoffman",
+    "bg:def:Schur-function": "bg:def:Schur-polynomial",
+    "bg:def:basic-symmetric": "bg:def:symmetric-polynomial",
+    "bg:def:character": "bg:def:Hopf",
+    "bg:def:deconcatenation": "bg:def:quasishuffle",
+    "bg:def:holomorphic-cusp": "bg:def:modular-group",
+    "bg:def:iterated-integral": "bg:integral-representation",
+    "bg:def:modular-form": "bg:def:modular-group",
+    "bg:def:mzv": "bg:def:index",
+    "bg:def:rho": "bg:regularization-comparison",
+    "bg:def:shuffle": "bg:def:quasishuffle",
+    "bg:def:skew": "bg:def:partition",
+    "bg:def:specialization": "bg:def:symmetric-polynomial",
+    "bg:def:ssyt": "bg:def:partition",
+    "bg:def:symmetric-function": "bg:def:symmetric-polynomial",
+    "bg:def:zeta-spaces": "bg:def:index",
+    "bg:def:zeta-star": "bg:def:index",
+    "bg:lem:R2": "lem:prime-romanov-classical",
+    "bg:mzv-convergence": "bg:def:index",
+    "bg:polynomial-regularization": "bg:def:regularization",
+    "bg:remark:quasishuffle-ring": "bg:quasishuffle-algebra",
+    "bg:thm:HR": "lem:prime-sieve",
+    "bg:zeta-characters": "bg:integral-shuffle",
+    "eq:prime-M2": "lem:prime-M123",
+    "eq:prime-M3": "lem:prime-M123",
+    "eq:prime-romanov-classical": "lem:prime-romanov-classical",
+    "int:prop:alg-Schur-span": "p2:def:integral-span",
+    "int:prop:alg-additive-Eisenstein": "p2:prop:depthoneintegral",
+    "int:thm:uniform-main": "p2:mainconj:integralspan",
+    "mod:def:mes-spaces": "ana:def:MES-space",
+    "mod:eq:flat": "mod:def:flat",
+    "mod:ex:depth-two": "mod:ex:weight-six",
+    "p1:cor:expYTresult": "p1:expHIresult",
+    "p1:def:compatible-partitions": "p1:def:SSD",
+    "p1:def:connected-tableau": "p1:def:labelled-tableaux",
+    "p1:eq:Ldrt": "p1:prop:Ldrt",
+    "p1:eq:defGn": "p1:def:truncated-Schur-MES",
+    "p1:eq:gBbbk": "p1:def:Schur-divisor-sums",
+    "p1:eq:schur-multitangent-reduction": "p1:thm:schur-multitangent-reduction",
+    "p1:ex:fourier-hook": "p1:ex:fourier-row",
+    "p1:lem:F": "p1:thm:MSS-character",
+    "p1:lem:fm": "p1:lem:rho-f-character",
+    "p1:prop:BK-local": "bg:prop:BK",
+    "p2:eq:introG21": "p2:ex:fdb21",
+    "p2:eq:introthreefamilies": "p2:def:three-specializations",
+    "p2:ex:D21": "p2:ex:Dexamples",
+    "p2:mainthm:basis": "p2:thm:equiv",
+    "p2:mainthm:sl2": "p2:prop:widthD",
+    "p2:mainthm:transition": "p2:thm:transition",
+    "prime:def:singular-series": "prime:def:prime-pair-count",
+    "thm:prime-conditional": "thm:prime-density"
+  },
+  "equations": {
+    "ana:eq:L-depth-one": "4.14",
+    "ana:eq:ac-EM-errors": "4.27",
+    "ana:eq:ac-FE": "4.20",
+    "ana:eq:ac-defect-y": "4.22",
+    "ana:eq:ac-double-fourier": "1.36",
+    "ana:eq:ac-exact-L-rows": "4.28",
+    "ana:eq:ac-f-decay": "4.21",
+    "ana:eq:ac-first-correction": "4.26",
+    "ana:eq:ac-inversion": "4.19",
+    "ana:eq:ac-layer": "4.29",
+    "ana:eq:ac-leading-layer": "4.31",
+    "ana:eq:ac-mellin": "4.18",
+    "ana:eq:ac-quantitative": "4.25",
+    "ana:eq:ac-residue-poly": "4.23",
+    "ana:eq:ac-strip": "4.15",
+    "ana:eq:ac-three-term": "4.24",
+    "ana:eq:ac-triangle": "1.33",
+    "ana:eq:ac-word-cusp": "4.30",
+    "ana:eq:double-coefficients": "1.35",
+    "ana:eq:dz-bound": "4.34",
+    "ana:eq:dz-shift": "4.33",
+    "ana:eq:g-bound": "4.17",
+    "ana:eq:g-phi": "4.16",
+    "ana:eq:skew-layer": "4.32",
+    "bg:EQ": "1.37",
+    "bg:GKZ-Eichler-Shimura": "1.21",
+    "bg:GKZ-realization": "1.24",
+    "bg:GKZ-shuffle": "1.23",
+    "bg:GKZ-stuffle": "1.22",
+    "bg:GKZ-weight-twelve": "1.25",
+    "bg:Gk-expansion": "1.14",
+    "bg:MES-definition": "1.26",
+    "bg:MacMahon-series": "1.17",
+    "bg:PNT": "1.42",
+    "bg:Takeuchi": "1.4",
+    "bg:def:eta-Delta": "1.15",
+    "bg:def:normalized-Eisenstein": "1.13",
+    "bg:depth-one-Fourier": "1.10",
+    "bg:double-height-decomposition": "1.32",
+    "bg:eq:Bachmann-MacMahon": "1.19",
+    "bg:eq:Bernoulli-integral": "1.20",
+    "bg:eq:Euler": "1.11",
+    "bg:eq:Eulerian": "1.30",
+    "bg:eq:checkg": "1.29",
+    "bg:eq:delta": "1.38",
+    "bg:eq:delta-limit": "1.39",
+    "bg:eq:multitangent-reduction": "1.27",
+    "bg:eq:shuffle-depth-one": "1.2",
+    "bg:eq:single-cut": "1.40",
+    "bg:eq:zeta-FE": "1.12",
+    "bg:lattice-order": "1.9",
+    "bg:multiple-divisor-series": "1.28",
+    "bg:quasishuffle-recursion": "1.3",
+    "bg:stuffle-two": "1.1",
+    "eq:prime-AR": "1.18",
+    "eq:prime-F1": "5.1",
+    "eq:prime-F2": "5.2",
+    "eq:prime-HL": "1.43",
+    "eq:prime-IK-size": "5.11",
+    "eq:prime-Kbounds": "5.4",
+    "eq:prime-Ma-series": "1.41",
+    "eq:prime-Phi": "5.3",
+    "eq:prime-S1": "5.6",
+    "eq:prime-S2": "5.10",
+    "eq:prime-S2split": "5.7",
+    "eq:prime-drange": "5.8",
+    "eq:prime-moment-ineq": "5.5",
+    "int:eq:alg-Cr": "3.4",
+    "int:eq:alg-Pr-Fourier": "3.3",
+    "int:lem:alg-Pr": "3.3",
+    "intro:eq:Bachmann-generating": "2",
+    "intro:eq:zeta": "1",
+    "mod:eq:GC": "4.4",
+    "mod:eq:S-formula": "4.2",
+    "mod:eq:anchors": "4.13",
+    "mod:eq:depth-one-jumps": "4.9",
+    "mod:eq:flat-fourier": "4.1",
+    "mod:eq:indicator-limits": "4.8",
+    "mod:eq:interval-strip": "4.5",
+    "mod:eq:jump-sum": "4.7",
+    "mod:eq:lex": "4.3",
+    "mod:eq:newton": "4.10",
+    "mod:eq:p-1-bound": "4.12",
+    "mod:eq:p-j": "4.11",
+    "mod:eq:summable": "4.6",
+    "p1:def:linearized-tableaux": "2.3",
+    "p1:eq:BKdia": "1.31",
+    "p1:eq:DeltaJ-D": "2.10",
+    "p1:eq:DeltaJ-distinct": "2.9",
+    "p1:eq:DeltaJ-gamma": "2.8",
+    "p1:eq:G2l-hook": "2.23",
+    "p1:eq:GJTf": "2.22",
+    "p1:eq:Gzetag": "2.21",
+    "p1:eq:JTf": "2.6",
+    "p1:eq:JTfun": "2.4",
+    "p1:eq:Jrt": "2.5",
+    "p1:eq:MSSconv": "2.12",
+    "p1:eq:Psi-SSD": "2.17",
+    "p1:eq:SMES-SSD": "2.19",
+    "p1:eq:SSD-grouping": "2.16",
+    "p1:eq:Schursum": "2.11",
+    "p1:eq:bfG": "2.18",
+    "p1:eq:check-versus-hat": "1.34",
+    "p1:eq:column-cut": "2.7",
+    "p1:eq:cut-fourier-proof": "2.21",
+    "p1:eq:defKA": "2.1",
+    "p1:eq:defKAdia": "2.3",
+    "p1:eq:deltasingle": "2.2",
+    "p1:eq:full-direct-fourier": "2.20",
+    "p1:eq:isoYd": "2.3",
+    "p1:eq:newton": "2.14",
+    "p1:eq:newtonYT": "2.13",
+    "p1:eq:newtonYT-exp": "2.15",
+    "p2:eq:A-Dg": "3.41",
+    "p2:eq:A-deltag": "3.40",
+    "p2:eq:Ar": "3.2",
+    "p2:eq:Ctriple": "3.36",
+    "p2:eq:DexplicitG": "3.33",
+    "p2:eq:DexplicitLambda": "3.32",
+    "p2:eq:DgElementary": "3.38",
+    "p2:eq:Dmonomial": "3.48",
+    "p2:eq:Dpower": "3.35",
+    "p2:eq:Dpower-sum-expansion": "3.50",
+    "p2:eq:Drecursion": "3.49",
+    "p2:eq:Dtriangular": "3.51",
+    "p2:eq:P-in-G": "3.18",
+    "p2:eq:P4-relation": "3.42",
+    "p2:eq:Pr": "3.3",
+    "p2:eq:Rmeven": "3.45",
+    "p2:eq:Tphigen": "3.26",
+    "p2:eq:alternant-substitution": "3.24",
+    "p2:eq:barT-substitution": "3.29",
+    "p2:eq:barTp": "3.28",
+    "p2:eq:beta": "3.7",
+    "p2:eq:boxremoval": "1.8",
+    "p2:eq:central-functional": "3.16",
+    "p2:eq:centralfactorial": "3.10",
+    "p2:eq:chiE": "3.8",
+    "p2:eq:column-exp": "3.6",
+    "p2:eq:deltagPower": "3.39",
+    "p2:eq:eisrec": "1.16",
+    "p2:eq:fdbSchurconstants": "3.21",
+    "p2:eq:fdbcoprod": "3.20",
+    "p2:eq:fdbcoprodE": "3.19",
+    "p2:eq:first-power-sums": "3.5",
+    "p2:eq:formalPdiff": "3.46",
+    "p2:eq:formalPfirst": "3.47",
+    "p2:eq:g222intermsofAl": "3.9",
+    "p2:eq:glambda": "3.1",
+    "p2:eq:homogeneous-intertwining": "3.34",
+    "p2:eq:homogeneous-triple": "3.30",
+    "p2:eq:hooks": "1.7",
+    "p2:eq:intertwine": "3.31",
+    "p2:eq:jt": "1.6",
+    "p2:eq:kerphi-A": "3.43",
+    "p2:eq:kerphi-schur": "3.44",
+    "p2:eq:log-sine-beta": "3.15",
+    "p2:eq:macmahon-intertwining": "3.37",
+    "p2:eq:naturalexp": "3.23",
+    "p2:eq:newton": "1.5",
+    "p2:eq:sine-centralfactorial": "3.17",
+    "p2:eq:theta0-powersum-series": "3.14",
+    "p2:eq:thetaE": "3.13",
+    "p2:eq:thetainversewinding": "3.22",
+    "p2:eq:thetap": "3.12",
+    "p2:eq:universalfactorization": "3.27",
+    "p2:eq:universalsupport": "3.25",
+    "p2:eq:widthfil": "3.11",
+    "p2:eq:z-four": "4",
+    "p2:eq:z-three": "3",
+    "prime-hy-eq:Ml-bound": "5.15",
+    "prime-hy-eq:R-def": "5.16",
+    "prime-hy-eq:TL-3": "5.18",
+    "prime-hy-eq:cong-n": "5.14",
+    "prime-hy-eq:euler": "5.13",
+    "prime-hy-eq:head": "5.17",
+    "prime-hy-eq:sigma-by-l": "5.12",
+    "prime:eq:pair-upper": "5.9"
+  },
+  "proofs": {
+    "ana:cor:ac-special": [
+      [
+        "02_background.tex",
+        844,
+        850
+      ]
+    ],
+    "ana:cor:smes-odd-corner": [
+      [
+        "05_l_functions.tex",
+        1350,
+        1352
+      ]
+    ],
+    "ana:elementary-Mellin": [
+      [
+        "05_l_functions.tex",
+        692,
+        707
+      ]
+    ],
+    "ana:lem:ac-cusp": [
+      [
+        "05_l_functions.tex",
+        712,
+        718
+      ]
+    ],
+    "ana:lem:ac-layers": [
+      [
+        "05_l_functions.tex",
+        1099,
+        1109
+      ]
+    ],
+    "ana:lem:cusp-expansion": [
+      [
+        "05_l_functions.tex",
+        924,
+        946
+      ]
+    ],
+    "ana:lem:mellin-subtraction": [
+      [
+        "05_l_functions.tex",
+        963,
+        969
+      ]
+    ],
+    "ana:lem:smes-layers": [
+      [
+        "05_l_functions.tex",
+        1327,
+        1345
+      ]
+    ],
+    "ana:prop:ac-continuation": [
+      [
+        "05_l_functions.tex",
+        645,
+        673
+      ]
+    ],
+    "ana:prop:smes-modularity": [
+      [
+        "05_l_functions.tex",
+        1275,
+        1293
+      ]
+    ],
+    "ana:thm:ac-converse": [
+      [
+        "05_l_functions.tex",
+        741,
+        810
+      ]
+    ],
+    "ana:thm:ac-depth-two": [
+      [
+        "05_l_functions.tex",
+        1127,
+        1197
+      ]
+    ],
+    "ana:thm:ac-exact-double-matrix": [
+      [
+        "05_l_functions.tex",
+        1035,
+        1067
+      ]
+    ],
+    "ana:thm:ac-no-log": [
+      [
+        "05_l_functions.tex",
+        999,
+        1025
+      ]
+    ],
+    "bg:E2-transform": [
+      [
+        "02_background.tex",
+        723,
+        728
+      ]
+    ],
+    "bg:EDS-implies-dimension": [
+      [
+        "02_background.tex",
+        292,
+        294
+      ]
+    ],
+    "bg:EDS-implies-grading": [
+      [
+        "02_background.tex",
+        284,
+        286
+      ]
+    ],
+    "bg:cor:derivation-criterion": [
+      [
+        "02_background.tex",
+        1237,
+        1239
+      ]
+    ],
+    "bg:grading-implies-transcendence": [
+      [
+        "02_background.tex",
+        80,
+        82
+      ]
+    ],
+    "mod:cor:rational": [
+      [
+        "05_l_functions.tex",
+        581,
+        591
+      ]
+    ],
+    "mod:lem:blocks": [
+      [
+        "05_l_functions.tex",
+        413,
+        471
+      ]
+    ],
+    "mod:lem:change": [
+      [
+        "05_l_functions.tex",
+        261,
+        279
+      ]
+    ],
+    "mod:lem:convergence": [
+      [
+        "05_l_functions.tex",
+        241,
+        247
+      ]
+    ],
+    "mod:lem:flat-lower": [
+      [
+        "05_l_functions.tex",
+        555,
+        565
+      ]
+    ],
+    "mod:lem:indicator": [
+      [
+        "05_l_functions.tex",
+        359,
+        378
+      ]
+    ],
+    "mod:lem:lattice": [
+      [
+        "05_l_functions.tex",
+        218,
+        236
+      ]
+    ],
+    "mod:lem:step": [
+      [
+        "05_l_functions.tex",
+        318,
+        339
+      ]
+    ],
+    "mod:prop:jumps": [
+      [
+        "05_l_functions.tex",
+        481,
+        509
+      ]
+    ],
+    "mod:thm:complex": [
+      [
+        "05_l_functions.tex",
+        569,
+        579
+      ]
+    ],
+    "mod:thm:main": [
+      [
+        "05_l_functions.tex",
+        523,
+        537
+      ]
+    ],
+    "mod:thm:transformation": [
+      [
+        "05_l_functions.tex",
+        511,
+        521
+      ]
+    ],
+    "p1:Lem:checkgconv": [
+      [
+        "03_multiple_schur_series.tex",
+        1064,
+        1066
+      ]
+    ],
+    "p1:Thm:JTf-homo&LdJ": [
+      [
+        "03_multiple_schur_series.tex",
+        484,
+        542
+      ]
+    ],
+    "p1:Thm:YTpoly": [
+      [
+        "03_multiple_schur_series.tex",
+        798,
+        800
+      ]
+    ],
+    "p1:Thm:iota": [
+      [
+        "03_multiple_schur_series.tex",
+        694,
+        708
+      ]
+    ],
+    "p1:cor:CRYdiagHopf": [
+      [
+        "03_multiple_schur_series.tex",
+        376,
+        378
+      ]
+    ],
+    "p1:cor:modularity": [
+      [
+        "03_multiple_schur_series.tex",
+        1215,
+        1219
+      ]
+    ],
+    "p1:cor:powersum": [
+      [
+        "03_multiple_schur_series.tex",
+        743,
+        749
+      ]
+    ],
+    "p1:def:Schur-MES": [
+      [
+        "03_multiple_schur_series.tex",
+        1084,
+        1090
+      ]
+    ],
+    "p1:expHIresult": [
+      [
+        "03_multiple_schur_series.tex",
+        768,
+        770
+      ]
+    ],
+    "p1:expresult": [
+      [
+        "03_multiple_schur_series.tex",
+        1194,
+        1196
+      ]
+    ],
+    "p1:lem:SSD": [
+      [
+        "03_multiple_schur_series.tex",
+        189,
+        191
+      ]
+    ],
+    "p1:lem:full-merge": [
+      [
+        "03_multiple_schur_series.tex",
+        470,
+        472
+      ]
+    ],
+    "p1:lem:rho-f-character": [
+      [
+        "03_multiple_schur_series.tex",
+        633,
+        635
+      ]
+    ],
+    "p1:prop.MSSconv": [
+      [
+        "03_multiple_schur_series.tex",
+        667,
+        669
+      ]
+    ],
+    "p1:prop:Eulerian": [
+      [
+        "03_multiple_schur_series.tex",
+        870,
+        872
+      ]
+    ],
+    "p1:prop:Jrt": [
+      [
+        "03_multiple_schur_series.tex",
+        447,
+        461
+      ]
+    ],
+    "p1:prop:L-Delta": [
+      [
+        "03_multiple_schur_series.tex",
+        273,
+        282
+      ]
+    ],
+    "p1:prop:L-alghom": [
+      [
+        "03_multiple_schur_series.tex",
+        223,
+        235
+      ]
+    ],
+    "p1:prop:Ldrt": [
+      [
+        "03_multiple_schur_series.tex",
+        250,
+        252
+      ]
+    ],
+    "p1:prop:MSS-on-Y": [
+      [
+        "03_multiple_schur_series.tex",
+        620,
+        622
+      ]
+    ],
+    "p1:prop:SMES-hom": [
+      [
+        "03_multiple_schur_series.tex",
+        1113,
+        1115
+      ]
+    ],
+    "p1:prop:abs-conv": [
+      [
+        "03_multiple_schur_series.tex",
+        1102,
+        1104
+      ]
+    ],
+    "p1:prop:g-hom": [
+      [
+        "03_multiple_schur_series.tex",
+        914,
+        916
+      ]
+    ],
+    "p1:prop:q-limit": [
+      [
+        "03_multiple_schur_series.tex",
+        884,
+        898
+      ]
+    ],
+    "p1:rm:JTf": [
+      [
+        "03_multiple_schur_series.tex",
+        432,
+        434
+      ]
+    ],
+    "p1:thm:Hopf": [
+      [
+        "03_multiple_schur_series.tex",
+        115,
+        117
+      ]
+    ],
+    "p1:thm:Hopf-iso": [
+      [
+        "03_multiple_schur_series.tex",
+        303,
+        309
+      ]
+    ],
+    "p1:thm:MSS-character": [
+      [
+        "03_multiple_schur_series.tex",
+        654,
+        660
+      ]
+    ],
+    "p1:thm:bialgebra": [
+      [
+        "03_multiple_schur_series.tex",
+        96,
+        108
+      ]
+    ],
+    "p1:thm:direct-schur-fourier": [
+      [
+        "03_multiple_schur_series.tex",
+        1145,
+        1159
+      ]
+    ],
+    "p1:thm:hook-formula": [
+      [
+        "03_multiple_schur_series.tex",
+        343,
+        349
+      ]
+    ],
+    "p1:thm:schur-multitangent-reduction": [
+      [
+        "03_multiple_schur_series.tex",
+        1038,
+        1040
+      ]
+    ],
+    "p1:thm:smes-three-cells": [
+      [
+        "05_l_functions.tex",
+        1354,
+        1452
+      ]
+    ],
+    "p2:cor:Dexplicit": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        815,
+        821
+      ]
+    ],
+    "p2:cor:rowcol": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        382,
+        384
+      ]
+    ],
+    "p2:cor:winding-support": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        627,
+        629
+      ]
+    ],
+    "p2:lem:fdb": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        460,
+        480
+      ]
+    ],
+    "p2:lem:psipn": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        166,
+        172
+      ]
+    ],
+    "p2:lem:substitution-support": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        550,
+        575
+      ]
+    ],
+    "p2:prop:G2n": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        183,
+        185
+      ]
+    ],
+    "p2:prop:RgInMz": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        97,
+        113
+      ]
+    ],
+    "p2:prop:depthoneintegral": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        1185,
+        1195
+      ]
+    ],
+    "p2:prop:integralcriterion": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        1165,
+        1169
+      ]
+    ],
+    "p2:prop:macmahontriple": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        917,
+        923
+      ]
+    ],
+    "p2:prop:onebox": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        651,
+        657
+      ]
+    ],
+    "p2:prop:widthD": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        871,
+        883
+      ]
+    ],
+    "p2:prop:zbeta": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        431,
+        445
+      ]
+    ],
+    "p2:thm:delta": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        703,
+        709
+      ]
+    ],
+    "p2:thm:equiv": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        1026,
+        1091
+      ]
+    ],
+    "p2:thm:fdb": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        496,
+        498
+      ]
+    ],
+    "p2:thm:jt": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        144,
+        146
+      ]
+    ],
+    "p2:thm:kernels": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        969,
+        973
+      ]
+    ],
+    "p2:thm:sl2-column": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        740,
+        770
+      ]
+    ],
+    "p2:thm:sl2-general": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        784,
+        786
+      ]
+    ],
+    "p2:thm:subdiagram-support": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        591,
+        617
+      ]
+    ],
+    "p2:thm:transition": [
+      [
+        "04_schur_eisenstein_macmahon.tex",
+        297,
+        344
+      ]
+    ],
+    "prime-hy-lem:CRom": [
+      [
+        "06_primes.tex",
+        382,
+        393
+      ]
+    ],
+    "prime-hy-lem:Ml": [
+      [
+        "06_primes.tex",
+        356,
+        358
+      ]
+    ],
+    "prime-hy-lem:endpoint": [
+      [
+        "06_primes.tex",
+        405,
+        425
+      ]
+    ],
+    "prime-hy-lem:equidist": [
+      [
+        "06_primes.tex",
+        343,
+        345
+      ]
+    ],
+    "prime-hy-lem:periodic": [
+      [
+        "06_primes.tex",
+        310,
+        316
+      ]
+    ],
+    "thm:prime-F12": [
+      [
+        "06_primes.tex",
+        42,
+        79
+      ]
+    ],
+    "thm:prime-Phi": [
+      [
+        "06_primes.tex",
+        427,
+        458
+      ]
+    ],
+    "thm:prime-density": [
+      [
+        "06_primes.tex",
+        243,
+        257
+      ]
+    ]
+  }
+}

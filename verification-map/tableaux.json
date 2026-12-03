@@ -1,0 +1,118 @@
+{
+  "p1:lem:SSD": {
+    "status": "corrected",
+    "declarations": [
+      "Thesis.Tableaux.oneBox_entry_two",
+      "Thesis.Tableaux.toChain",
+      "Thesis.Tableaux.intermediate",
+      "Thesis.Tableaux.toPacked",
+      "Thesis.Tableaux.toChain_toPacked",
+      "Thesis.Tableaux.toPacked_toChain"
+    ],
+    "scope": "The proof builds successive Ferrers ideals and recovers each entry from its first occupied strip, giving inverse constructions under the surjectivity hypothesis used in the manuscript."
+  },
+  "p1:prop:L-alghom": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Tableaux.strict_column",
+      "Thesis.Tableaux.column_alphabet_size",
+      "Thesis.Tableaux.linearization_column",
+      "Thesis.Tableaux.linearization_surjective"
+    ],
+    "scope": "The surjectivity part follows the manuscript by lifting every basis word to its column, whose unique packed filling reads its letters in order."
+  },
+  "p1:prop:L-Delta": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Tableaux.splittingEquiv",
+      "Thesis.Tableaux.linearization_deconcatenation"
+    ],
+    "scope": "Cutting after a chosen block and concatenating two decompositions gives the manuscript's coefficient identity for commutative monoid letters."
+  },
+  "p1:thm:Hopf-iso": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Tableaux.linearization_surjective",
+      "Thesis.Tableaux.linearizedWords"
+    ],
+    "scope": "The first-isomorphism step identifies the quotient module by the actual kernel of the free-diagram linearization with the full word module."
+  },
+  "p1:lem:full-merge": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Tableaux.Words.length_bound",
+      "Thesis.Tableaux.Words.oneLetterPart",
+      "Thesis.Tableaux.Words.letterProduct",
+      "Thesis.Tableaux.Words.full_merge"
+    ],
+    "scope": "The induction in the manuscript uses preservation of each input's word length, exclusion of an empty term and the one-letter part of the product of two letters."
+  },
+  "p1:prop:MSS-on-Y": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Tableaux.Placement.fillingEquiv",
+      "Thesis.Tableaux.Placement.schur_product",
+      "Thesis.Tableaux.geometricProduct",
+      "Thesis.Tableaux.geometric_schur_product"
+    ],
+    "scope": "The proof pairs fillings of two independent pieces, factors their cell weights, and obtains multiplication under the actual upper-right and lower-left placement."
+  },
+  "p1:lem:rho-f-character": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Tableaux.Words.length_bound",
+      "Thesis.Tableaux.Words.singleton_rho",
+      "Thesis.Tableaux.Words.single_site_words",
+      "Thesis.Tableaux.Words.single_site_character"
+    ],
+    "scope": "The word-character proof treats empty words, inputs of length at least two and pairs of letters, then extends the result bilinearly."
+  },
+  "p1:lem:fm": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Tableaux.Words.length_bound",
+      "Thesis.Tableaux.Words.singleton_rho",
+      "Thesis.Tableaux.Words.single_site_words",
+      "Thesis.Tableaux.Words.single_site_character"
+    ],
+    "scope": "The word-character proof treats empty words, inputs of length at least two and pairs of letters, then extends the result bilinearly."
+  },
+  "p1:thm:MSS-character": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Tableaux.toChain_toPacked",
+      "Thesis.Tableaux.toPacked_toChain",
+      "Thesis.Tableaux.standardization",
+      "Thesis.Tableaux.splittingEquiv",
+      "Thesis.Tableaux.term_glue",
+      "Thesis.Tableaux.series_cut",
+      "Thesis.Tableaux.intervals_convolution"
+    ],
+    "scope": "The combinatorial part of the proof matches fillings to chains of initial ideals, identifies their weights, and expands the cut convolution on individual diagrams."
+  },
+  "p1:lem:F": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Tableaux.toChain_toPacked",
+      "Thesis.Tableaux.toPacked_toChain",
+      "Thesis.Tableaux.standardization",
+      "Thesis.Tableaux.splittingEquiv",
+      "Thesis.Tableaux.term_glue",
+      "Thesis.Tableaux.series_cut",
+      "Thesis.Tableaux.intervals_convolution"
+    ],
+    "scope": "The combinatorial part of the proof matches fillings to chains of initial ideals, identifies their weights, and expands the cut convolution on individual diagrams."
+  },
+  "p1:prop.MSSconv": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Tableaux.Intervals.cutsBetween",
+      "Thesis.Tableaux.Intervals.matrix_cut",
+      "Thesis.Tableaux.Intervals.single_site_expansion",
+      "Thesis.Tableaux.Intervals.consecutive_convolution",
+      "Thesis.Tableaux.Intervals.consecutive_schur_series",
+      "Thesis.Tableaux.Intervals.quotient_consecutive_convolution"
+    ],
+    "scope": "Expanding each consecutive block into its single-site characters and reassociating the actual cut convolution proves the identity on every labelled skew diagram and on the quotient by the linearization kernel, including empty blocks."
+  }
+}

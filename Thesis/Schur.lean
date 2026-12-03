@@ -1,6 +1,8 @@
 module
 
-public import Thesis.Schur.DepthOne
+public import Thesis.Schur.Columns
+public import Thesis.Schur.FaaDiBruno
+public import Thesis.Schur.Support
 
 /-! The even central factorial basis for the Schur transition in Chapter 3. -/
 public section

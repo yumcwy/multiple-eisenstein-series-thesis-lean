@@ -15,10 +15,10 @@ public section
 namespace Thesis.Schur.DepthOne
 
 /-- `binomial r d` is the coefficient polynomial `C_{r+1}(d)` of the thesis. -/
-def binomial (r d : ℕ) : ℕ := (d+r).choose (2*r+1)
+@[expose] def binomial (r d : ℕ) : ℕ := (d+r).choose (2*r+1)
 
 /-- The coefficient of `q^n` in the specialized power sum `P_{r+1}`. -/
-def powerSumCoeff (r n : ℕ) : ℕ := ∑ d ∈ n.divisors, binomial r d
+@[expose] def powerSumCoeff (r n : ℕ) : ℕ := ∑ d ∈ n.divisors, binomial r d
 
 /-- The odd polynomial `a₀d + a₁d³ + ...`, in Horner form. -/
 def oddValue : List ℚ → ℕ → ℚ

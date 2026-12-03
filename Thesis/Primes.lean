@@ -1,5 +1,6 @@
 module
 
+public import Thesis.Primes.Periods
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.Algebra.BigOperators.Intervals
 

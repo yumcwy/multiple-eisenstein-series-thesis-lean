@@ -1,0 +1,181 @@
+{
+  "p2:prop:RgInMz": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Schur.Transition.forward_macmahonPower",
+      "Thesis.Schur.Transition.specialization",
+      "Thesis.Schur.Transition.theta",
+      "Thesis.Schur.DepthOne.binomial_step",
+      "Thesis.Schur.DepthOne.evaluate_powerSum"
+    ],
+    "scope": "The two specializations have the same rational image as formal Fourier series, and their generator identities use exact binomial divisor sums."
+  },
+  "p2:thm:jt": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Schur.Transition.elementaryAt",
+      "Thesis.Schur.Transition.skewSchur",
+      "Thesis.Schur.Transition.skew_transition"
+    ],
+    "scope": "The full skew determinant is defined from Newton’s recursion and specialized to formal Fourier series; its equality with the analytic multiple Eisenstein sum remains open in Lean."
+  },
+  "p2:thm:transition": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Schur.Transition.theta",
+      "Thesis.Schur.Transition.theta_X_explicit",
+      "Thesis.Schur.Transition.theta_symm_X_explicit",
+      "Thesis.Schur.Transition.specialization",
+      "Thesis.Schur.Transition.skew_transition",
+      "Thesis.Schur.Transition.constant_specialization",
+      "Thesis.Schur.Transition.firstKind_spec",
+      "Thesis.Schur.Transition.secondKind_spec",
+      "Thesis.Schur.firstRow_expansion",
+      "Thesis.Schur.secondRow_expansion",
+      "Thesis.Schur.central_vanishes",
+      "Thesis.Schur.firstRow_three",
+      "Thesis.Schur.secondRow_four"
+    ],
+    "scope": "The inverse matrix and Bernoulli specialization follow the manuscript; the all-degree Fourier specialization is proved from its divisor formulas, while the logarithmic sine argument, subdiagram and grading statements remain pending."
+  },
+  "p2:prop:macmahontriple": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Schur.Transition.lowering",
+      "Thesis.Schur.Transition.lowering_X",
+      "Thesis.Schur.Transition.firstKind_zero"
+    ],
+    "scope": "Conjugating the partial derivative in the first power sum with the transition gives the stated factorial formula for the lowering operator on every power sum."
+  },
+  "p2:prop:integralcriterion": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Schur.saturation_criterion",
+      "Thesis.Schur.inSaturation"
+    ],
+    "scope": "Lean proves the saturation criterion for rationally spanning images of integral coefficient sequences in its representative formulation."
+  },
+  "p2:prop:depthoneintegral": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Schur.DepthOne.depth_one_eisenstein",
+      "Thesis.Schur.DepthOne.depth_one_integral",
+      "Thesis.Schur.DepthOne.coordinates_zero",
+      "Thesis.Schur.DepthOne.coordinates_mem",
+      "Thesis.Schur.DepthOne.oddCoordinates_spec",
+      "Thesis.Schur.DepthOne.evaluate_powerSum",
+      "Thesis.Schur.DepthOne.binomial_step"
+    ],
+    "scope": "Unitriangular elimination proves the integral power-sum coordinates and directness for every subring of the rationals; explicit binomial recurrence replaces the manuscript’s Möbius-inversion step."
+  },
+  "thm:prime-F12": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Primes.first_schur_polynomial",
+      "Thesis.Primes.second_schur_polynomial"
+    ],
+    "scope": "The written polynomial calculation for both Schur expressions is verified, including the multiple of the stated relation, while identification with the weighted-partition Fourier series is pending."
+  },
+  "thm:prime-density": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Primes.moment_pointwise",
+      "Thesis.Primes.moment_bound"
+    ],
+    "scope": "The pointwise integer inequality and its summed two-moment bound are proved for every multiplicity function; the analytic density estimates remain pending."
+  },
+  "thm:prime-Phi": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Primes.Periods.pairCard_eq",
+      "Thesis.Primes.Periods.equidistribution",
+      "Thesis.Primes.Congruences.count_bound"
+    ],
+    "scope": "The exact number of index pairs, fixed-modulus equidistribution with an explicit constant and the uniform square-free bound are proved; the analytic tail estimates and passage to the limit are pending."
+  },
+  "prime-hy-lem:periodic": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Primes.Periods.periodic_count_int",
+      "Thesis.Primes.Periods.signedSolution",
+      "Thesis.Primes.Periods.period",
+      "Thesis.Primes.Periods.linear_lifts",
+      "Thesis.Primes.Periods.interval_fiber",
+      "Thesis.Primes.Periods.interval_count_by_lifting",
+      "Thesis.Primes.Periods.count_full_periods",
+      "Thesis.Primes.Periods.periodic_count"
+    ],
+    "scope": "Writing j = r + ts gives exactly gcd(n,t) lifts of each compatible residue in the interval of length nt, and the induction counts these lifts and divides by the number of joint periods to obtain the result for every signed interval and coefficient."
+  },
+  "prime-hy-lem:equidist": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Primes.Periods.equidistribution",
+      "Thesis.Primes.Periods.equidistribution_scaled",
+      "Thesis.Primes.Periods.prefix_error",
+      "Thesis.Primes.Periods.pairCount",
+      "Thesis.Primes.Periods.pairCard_eq"
+    ],
+    "scope": "For every cutoff and odd modulus the absolute error in the count of admissible prime-pair gaps is at most the cutoff times the joint period."
+  },
+  "prime-hy-lem:Ml": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Primes.Congruences.count_bound",
+      "Thesis.Primes.Congruences.count_bound_nat",
+      "Thesis.Primes.Congruences.solutions_same_class",
+      "Thesis.Primes.Congruences.gcd_dvd_shift",
+      "Thesis.Primes.Congruences.indices",
+      "Thesis.Primes.Congruences.gap_eq"
+    ],
+    "scope": "The uniform congruence bound holds for all odd square-free moduli, including modulus one, with the original nonempty-set indicator and a stronger integer floor bound."
+  },
+  "p2:lem:substitution-support": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Schur.Support.substitution_support",
+      "Thesis.Schur.Support.bialternant",
+      "Thesis.Schur.Support.alternant_support",
+      "Thesis.Schur.Support.permutation_overflow",
+      "Thesis.Schur.Support.variable_difference",
+      "Thesis.Schur.Support.schurCoefficient_basis"
+    ],
+    "scope": "The alternant expansion and the invertible Vandermonde quotient prove vanishing outside the containing diagrams in every finite rank; the new diagonal and one-box coefficients after substitution are pending."
+  },
+  "p2:lem:psipn": {
+    "status": "proved",
+    "declarations": [
+      "Thesis.Schur.Columns.eisenstein_columns_of_expansion",
+      "Thesis.Schur.Columns.eisenstein_columns",
+      "Thesis.Schur.Columns.column_specialization",
+      "Thesis.Schur.Columns.newton_specialization"
+    ],
+    "scope": "Newton’s identity gives the first exponential, the preceding column-expansion identity gives the second, and taking their formal logarithms identifies every power sum and hence the two specialization maps."
+  },
+  "p2:lem:fdb": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Schur.FaaDiBruno.coproduct",
+      "Thesis.Schur.FaaDiBruno.coproduct_coassoc",
+      "Thesis.Schur.FaaDiBruno.coproduct_counital",
+      "Thesis.Schur.FaaDiBruno.convolution_H",
+      "Thesis.Schur.FaaDiBruno.convolution_U",
+      "Thesis.Schur.FaaDiBruno.Parameter.U_linear_term",
+      "Thesis.Schur.FaaDiBruno.Parameter.U_has_compositional_inverse"
+    ],
+    "scope": "The complete homogeneous series prove tensor coassociativity, both counit laws and all of (ii), including reversed composition of formal diffeomorphisms, while the connected grading and Takeuchi antipode in (i) remain pending."
+  },
+  "p2:thm:fdb": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.Schur.FaaDiBruno.apply_winding",
+      "Thesis.Schur.FaaDiBruno.eisenstein_convolution_of_winding",
+      "Thesis.Schur.FaaDiBruno.winding_comp",
+      "Thesis.Schur.FaaDiBruno.winding_counit",
+      "Thesis.Schur.FaaDiBruno.windingEquiv_inverse",
+      "Thesis.Schur.FaaDiBruno.antipode_character_inverse",
+      "Thesis.Schur.FaaDiBruno.winding_antipode_inverse"
+    ],
+    "scope": "Assuming the cited Bernoulli winding identity from 3.16 and the two antipode identities from 3.17(i), the written proof gives the Fourier convolution and identifies the inverse winding with winding by the character composed with the antipode."
+  }
+}

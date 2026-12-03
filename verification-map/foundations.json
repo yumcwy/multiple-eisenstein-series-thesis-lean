@@ -1,0 +1,82 @@
+{
+  "bg:def:index": {
+    "status": "partial",
+    "scope": "Fix the largest variable, bound the remaining strict sum by a power of the harmonic sum, and apply the logarithmic bound. The star-value argument and divergence in the last-index-one case remain outstanding.",
+    "declarations": [
+      "Thesis.MultipleZeta.truncRev_le_harmonic",
+      "Thesis.MultipleZeta.summable_admissible",
+      "Thesis.MultipleZeta.tendsto_trunc_of_admissible"
+    ]
+  },
+  "bg:grading-implies-transcendence": {
+    "status": "proved",
+    "scope": "Assuming the independent weight grading, each nonzero element of a positive rational weight space is transcendental, including every positive-weight MZV. The grading is an explicit hypothesis.",
+    "declarations": [
+      "Thesis.MultipleZeta.transcendental_of_grading",
+      "Thesis.MultipleZeta.mzv_transcendental_of_grading"
+    ]
+  },
+  "bg:integral-shuffle": {
+    "status": "partial",
+    "scope": "The harmonic product holds for every pair of convergent indices and at every finite truncation. The integral-shuffle character is outstanding.",
+    "declarations": [
+      "Thesis.MultipleZeta.trunc_harmonic",
+      "Thesis.MultipleZeta.mzv_harmonic"
+    ]
+  },
+  "thm:prime-density": {
+    "status": "partial",
+    "scope": "The lower-density expression is defined using a liminf and its unconditional numerical constant exceeds 0.2139. The asserted asymptotic estimates remain outstanding.",
+    "declarations": [
+      "Thesis.Sun.UnconditionalDensityBound",
+      "Thesis.Sun.unconditional_constant"
+    ]
+  },
+  "bg:E2-transform": {
+    "status": "proved",
+    "scope": "Logarithmic differentiation of the eta product gives the discriminant derivative; collecting the Lambert-series terms by their product gives the divisor sum. The general slash formula has coefficient 6/(πi).",
+    "declarations": [
+      "ModularForm.discriminant_eq_q_prod",
+      "ModularForm.tsum_logDeriv_eta_q",
+      "Thesis.ClassicalModular.lambert_sigma",
+      "EisensteinSeries.E2_eq_tsum_cexp",
+      "ModularForm.logDeriv_eta_eq_E2",
+      "ModularForm.normalizedDerivOfComplex_discriminant",
+      "Thesis.ClassicalModular.E2_slash"
+    ]
+  },
+  "bg:EDS-implies-dimension": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.MultipleZeta.period_bijective_of_eds",
+      "Thesis.MultipleZeta.period_maps_basis"
+    ],
+    "scope": "Lift through the surjective motivic word map. The numerical kernel hypothesis and the vanishing of the relation ideal on the motivic lift force the period map to be injective. Surjectivity and transport of the motivic basis follow. The concrete motivic word algebra and the comparison with the cited basis theorem remain to be instantiated."
+  },
+  "bg:EDS-theorem": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.MultipleZeta.regularized_product_difference"
+    ],
+    "scope": "The calculation uses multiplicativity against an admissible word, the real linear comparison operator, and its injectivity to obtain both polynomial identities. The concrete regularized word maps and their evaluation at zero remain to be connected."
+  },
+  "bg:EDS-implies-grading": {
+    "status": "partial",
+    "declarations": [
+      "Thesis.MultipleZeta.project_relation_span",
+      "Thesis.MultipleZeta.homogeneous_numerical_relation"
+    ],
+    "scope": "A weight projection preserves the span of homogeneous generators. Projecting a lifted numerical relation shows each summand vanishes. Homogeneity of the concrete shuffle regularization remains outstanding."
+  },
+  "bg:Delta": {
+    "status": "proved",
+    "scope": "The weight-twelve cusp form built from E₄³−E₆² is a scalar multiple of the discriminant. Its first Fourier coefficient determines the scalar 1728. Multiplication by Δ identifies the shifted modular space with the cusp space, including weight twelve.",
+    "declarations": [
+      "CuspForm.exists_smul_discriminant_of_weight_eq_twelve",
+      "ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq",
+      "ModularForm.discriminant_mul_discriminantEquiv_apply",
+      "CuspForm.ofMulDiscriminant_apply",
+      "CuspForm.discriminantEquiv"
+    ]
+  }
+}

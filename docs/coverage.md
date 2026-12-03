@@ -1,17 +1,11 @@
-# Mathematical coverage
+# Coverage of the written proofs
 
-The [source index](statements.md) records the edition used for comparisons. The correspondence below specifies the mathematical content of the Lean results. Numbered items outside this table are pending in Lean. A single thesis theorem may contain several different claims.
+The [verification catalogue](verification.md) names the individual files, the manuscript lines they cover, and any gaps. It includes every explicit proof in the source edition. The printed number also identifies an argument placed outside a proof environment. An external theorem can supply a dependency, as it does in the manuscript.
 
-| Thesis location | Lean proof or definition | Scope |
-|---|---|---|
-| Chapter 1, definition of MZVs and proposition on their algebra homomorphisms | [MultipleZeta](../Thesis/MultipleZeta.lean), [Convergence](../Thesis/Convergence.lean) | Inclusive truncations, general admissible convergence and the finite and infinite harmonic products for all positive indices in their stated domains. The iterated-integral representation and integral shuffle are pending. |
-| Chapter 1, raw MES and their lattice order | [Eisenstein](../Thesis/Eisenstein.lean) | `cutoff`, `HasMES`, uniqueness, the empty index, and the harmonic product at each finite rectangle. The horizontal limit precedes the height limit. General existence of these limits is pending. |
-| Lemma 2.11 | [Tableaux](../Thesis/Tableaux.lean) | Mutually inverse maps between packed semistandard tableaux and strict horizontal-strip chains. The packing hypothesis and the one-cell witness are explicit. |
-| Chapter 2, quasi-shuffle and convolution | [Tableaux](../Thesis/Tableaux.lean), [Convolution](../Thesis/Tableaux/Convolution.lean) | Full merge of letters. Weighted sums over a finite skew shape cut at any finite list of ordered intervals, with arbitrary commutative semiring weights. The quotient Hopf isomorphism and full Jacobi–Trudi theorem are pending. |
-| Chapter 3, central factorial numbers and integral spans | [Schur](../Thesis/Schur.lean) | The two polynomial change-of-basis recursions and the coefficientwise saturation criterion. The Schur transition theorem and the width-three basis theorem are pending as whole statements. |
-| Chapter 3, subdiagram and integral lattice tables | [Exact finite computation](../scripts/check_schur_tables.py) | Both directions of subdiagram support through size 14 and truncated integral lattices through weight 16. The integral spanning conjecture remains a conjecture. |
-| Chapter 4, single-index rows and applications | [Analytic](../Thesis/Analytic.lean) | Binomial rows in all even weights under the admissibility bounds, the odd-minimum coefficient formula and exact weight-eight identities. The analytic modularity criterion and Hecke converse theorem are pending. |
-| Chapter 4, three-cell sign arguments | [SkewSign](../Thesis/Analytic/SkewSign.lean) | Three strict inequalities for actual real multiple zeta values, including the exceptional row with labels 3, 4, 5. |
-| Chapters 1 and 5, prime detectors | [Primes](../Thesis/Primes.lean) | Sign and vanishing of the two divisor-sum detectors, prime characterization, polynomial identities for Schur expansions and the elementary second-moment inequality. The asymptotic singular-series and density theorems are pending. |
-
-Conjectures and open questions are recorded with those designations in the source index. They are not assumed as axioms in the Lean proofs.
+| Chapter | Examples of the correspondence |
+|---|---|
+| 1 | Proposition 1.5 separates powers into distinct weights and concludes that a polynomial relation must have zero coefficients. Proposition 1.21 compares the numerical and motivic kernels and transports a basis along the period map. Its concrete motivic inputs remain to be linked. |
+| 2 | Lemma 2.11 reconstructs the filling from the successive differences of a chain. Its converse requires that every label occurs. Lemma 2.31 uses induction and the word-length filtration to identify the length-one part of a product. Theorem 2.78 has an exceptional sign in its row calculation. The numbered file records the precise verified inequalities. |
+| 3 | Lemma 3.7 compares the two exponential series, takes formal logarithms and compares power-sum coefficients. Lemma 3.21 uses the alternant and the Vandermonde factor to prove vanishing outside the containing diagram. The one-box coefficient is a separate obligation. |
+| 4 | The jump arguments decompose the moving cone into single jumps. Lemma 4.34 subtracts the finite Laurent part, relates the Mellin integral to the Dirichlet series, and evaluates at nonpositive integers after canceling the gamma poles. Its numbered file uses the corrected range for the pole order. |
+| 5 | Lemma 5.10 partitions the count into rows and controls the remainder after dividing into full periods. Lemma 5.11 reduces the divisibility condition to a residue class and counts it. Theorem 5.5 still requires the asymptotic estimates in its proof. |
